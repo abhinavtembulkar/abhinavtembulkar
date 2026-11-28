@@ -4,10 +4,14 @@ I build camera-based perception systems for robots. I earned my M.S. in Computer
 
 [Portfolio and robot demos](https://abhinavtembulkar.github.io/abhinavtembulkar/) · [LinkedIn](https://www.linkedin.com/in/abhinav-tembulkar-12b665150/) · [Email](mailto:abhinavtembulkar@gmail.com)
 
-## Selected robotics work
+## Selected robotics projects
 
-- **Live 6-DoF pose tracking.** I adapted MegaPose for live camera input, used the previous frame’s pose to initialize tracking, and added recovery when tracking is lost. I streamed the estimates into ROS 2 for camera-based TurtleBot localization. [Project overview](https://abhinavtembulkar.github.io/abhinavtembulkar/#work)
-- **Cooperative signal-source localization.** I’m bringing a lab testbed back into operation so we can compare how teams of TurtleBots search for a radio source from signal-strength measurements. I integrate the robots, LoRa radios, and experiment logging for physical trials. [Research overview](https://abhinavtembulkar.github.io/abhinavtembulkar/#research)
-- **Vision-guided cup handover.** Our team built an xArm6 demo that hands a cup to a person. I developed the hand and gesture perception modules and used camera-to-world transforms to connect them to the arm’s handover logic. [Team code and demo](https://github.com/N-Raghav/Gesture-Controlled-Cup-Handover)
+| Project | My contribution | Explore |
+| --- | --- | --- |
+| **Real-time 6-DoF tracking with MegaPose** | I adapted MegaPose to track a moving TurtleBot from an RGB camera, recover after losing track, and stream poses to ROS 2. | [Project overview](https://abhinavtembulkar.github.io/abhinavtembulkar/#work) |
+| **Cooperative radio-source localization** | I’m restoring a multi-TurtleBot testbed for Bayes-Swarm experiments. I integrate LoRa signal readings, robot navigation, and ROS 2 logging so we can compare search strategies on hardware. | [Research overview](https://abhinavtembulkar.github.io/abhinavtembulkar/#research) · [Testbed setup video](https://abhinavtembulkar.github.io/abhinavtembulkar/media/arena-setup.mp4) |
+| **Gesture-guided cup handover** | I built the MediaPipe gesture modules and camera-to-world transforms that let our team’s xArm6 respond to a person’s hand during a cup handover. | [Team code](https://github.com/N-Raghav/Gesture-Controlled-Cup-Handover) · [Watch the handover](https://youtube.com/shorts/Q8n1Ia-qGjA) |
+| **3D fiducial markers for pose estimation** | For my master’s thesis, I designed 3D markers and compared pose errors against an AprilTag baseline as viewing angle and occlusion changed. | [Thesis overview and defense](https://abhinavtembulkar.github.io/abhinavtembulkar/#thesis-defense) |
+| **Language-guided TurtleBot navigation** | I connected Qwen to an arena camera and Vicon poses, then built a ROS 2 controller that checks proposed waypoints and executes them after operator approval. | [Watch the four-robot run](https://abhinavtembulkar.github.io/abhinavtembulkar/media/four-robot-run.mp4) |
 
 I use [CoderAdonis313](https://github.com/CoderAdonis313) for day-to-day robotics research and experiments.
