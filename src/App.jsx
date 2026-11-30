@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { profile, projects, skills, research, education, experience, gallery, videoDemos, assemblyClip } from './content';
+import { profile, projects, skills, research, thesis, education, experience, gallery, videoDemos, assemblyClip } from './content';
 import { siteConfig } from './site.config';
 import Hero from './components/Hero';
 import Media from './components/Media';
@@ -96,7 +96,7 @@ function Research() {
   return <section className="research-wrap" id="research"><div className="section">
     <SectionHeading number="02" label="Research" title="Questions I’m exploring.">Ongoing experiments and graduate research.</SectionHeading>
     {research.map(item => <div className="research-row" key={item.title}><span className="research-status">{item.status}</span><div>
-      <h3>{item.title}</h3><p>{item.description}</p><ExternalLink href={item.url}>Read more ↗</ExternalLink>
+      <h3>{item.title}</h3><p>{item.description}</p><ExternalLink href={item.url}>{item.linkLabel || 'Read more'} ↗</ExternalLink>
       {item.sectionLink && <a href={item.sectionLink}>See my thesis defense ↓</a>}
       <RepositoryLink repository={item.repository} />
       {item.video && <div className="lab-footage">
@@ -115,6 +115,7 @@ function ThesisDefense() {
     <div className="defense-intro">
       <p>A visual marker gives a robot a reference point in the scene. My thesis asked whether a three-dimensional marker could help a robot judge both where the marker is and which way it faces when viewed from an awkward angle. Together, that position and orientation are called a six-degree-of-freedom (6-DoF) pose.</p>
       <p>I built a pipeline to render markers at known poses, varying the camera angle, lighting, and how much of each marker was visible. I compared pose estimates from AprilTag and MegaPose with those known poses, measuring how far each estimate was off in position and in rotation. I also evaluated the approach on physical hardware, including a TurtleBot3 and a Parrot quadcopter.</p>
+      <p><ExternalLink href={thesis.url}>{thesis.linkLabel} ↗</ExternalLink></p>
     </div>
     <div className="defense-photos">
       <figure><img loading="lazy" src="./media/thesis-defense-presentation.webp" alt="Abhinav presenting at the front of the room beside his defense slides" /><figcaption>Presenting my research at the University at Buffalo.</figcaption></figure>

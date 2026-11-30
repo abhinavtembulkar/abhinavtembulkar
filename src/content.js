@@ -114,9 +114,8 @@ export const projects = [
     photo: './media/six-arena-views.webp',
     video: './media/six-arena-views.mp4',
     demoUrl: '',
-    code: '',
+    code: 'https://github.com/CoderAdonis313/qwen_controller',
     relatedWork: [],
-    repository: { name: 'qwen_controller', url: 'https://github.com/CoderAdonis313/qwen_controller' },
     editingNote: 'Add a recording that pairs an instruction with its executed path.',
   },
   {
@@ -158,6 +157,15 @@ export const projects = [
   },
 ];
 
+export const thesis = {
+  status: 'Graduate research',
+  title: 'Robot Perception Pipeline for 6-DoF Pose Estimation',
+  sectionLink: '#thesis-defense',
+  description: 'I studied how the shape of a visual marker affects a robot’s estimate of its position and orientation, especially when the camera sees it at an angle or part of it is hidden.',
+  url: 'https://www.proquest.com/docview/3385814679',
+  linkLabel: 'Read the thesis on ProQuest',
+};
+
 export const research = [
   {
     status: 'Ongoing',
@@ -172,14 +180,7 @@ export const research = [
     url: '',
     editingNote: 'Add the public research question, your role, collaborators, and validated outcomes when ready. RA-L is a target, not a publication claim.',
   },
-  {
-    status: 'Graduate research',
-    title: 'Robot Perception Pipeline for 6-DoF Pose Estimation',
-    sectionLink: '#thesis-defense',
-    description: 'I studied how the shape of a visual marker affects a robot’s estimate of its position and orientation, especially when the camera sees it at an angle or part of it is hidden.',
-    url: '',
-    editingNote: 'Keep this high level while the thesis is under embargo. Add a public abstract or approved link only when shareable.',
-  },
+  thesis,
 ];
 
 export const assemblyClip = {
