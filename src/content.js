@@ -51,6 +51,7 @@ export const projects = [
     file: 'megapose',
     photo: './media/charuco-calibration.webp',
     video: './media/charuco-calibration.mp4',
+    trackingDemoVideo: './media/megapose-realtime-tracking.mp4',
     demoUrl: '', // Public YouTube/Vimeo link; leave video blank if hosted elsewhere.
     code: '', // Public project repository URL.
     relatedWork: [], // Add the original MegaPose paper/repository with attribution.

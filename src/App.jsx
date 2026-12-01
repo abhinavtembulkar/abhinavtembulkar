@@ -72,7 +72,9 @@ function Work() {
         <h3>{project.title}</h3><p>{project.description}</p>
         <div className="tags">{project.tags.map(tag => <span key={tag}>{tag}</span>)}</div>
         <div className="project-links"><button onClick={() => setSelected(project)} aria-label={`Project notes: ${project.title}`}>Project notes <span>↗</span></button>
-          <ExternalLink href={project.demoUrl || project.video}>{project.videoLabel || 'Watch demo'} ↗</ExternalLink><ExternalLink href={project.code}>Code ↗</ExternalLink>
+          <ExternalLink href={project.demoUrl || project.video}>{project.videoLabel || 'Watch demo'} ↗</ExternalLink>
+          <ExternalLink href={project.trackingDemoVideo}>watch realtime tracking ↗</ExternalLink>
+          <ExternalLink href={project.code}>Code ↗</ExternalLink>
           <RepositoryLink repository={project.repository} />
         </div>
       </div>
