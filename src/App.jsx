@@ -30,7 +30,7 @@ function ProjectDialog({ project, onClose }) {
       <button className="close-dialog" onClick={onClose} aria-label="Close project details" autoFocus>Close ×</button>
       <p className="eyebrow">{project.category} · {project.status}</p>
       <h2 id="dialog-title">{project.title}</h2>
-      <Media photo={project.photo} video={project.video} kind={project.illustration} label={project.mediaLabel} path={`public/media/${project.file}-demo.mp4`} />
+      <Media photo={project.photo} video={project.video || project.cardVideo} kind={project.illustration} label={project.mediaLabel} path={`public/media/${project.file}-demo.mp4`} />
       {project.caption && <p className="lab-caption">{project.caption}</p>}
       <h3>My contribution</h3><p>{project.contribution}</p>
       {project.details.length > 0 && <><h3>Inside the project</h3><ul className="detail-list">{project.details.map(item => <li key={item}>{item}</li>)}</ul></>}
@@ -44,7 +44,7 @@ function ProjectDialog({ project, onClose }) {
       </section>}
       <div className="project-links">
         <ExternalLink href={project.demoUrl}>Watch demo ↗</ExternalLink>
-        <ExternalLink href={project.code}>Code ↗</ExternalLink>
+        <ExternalLink href={project.code}>{project.codeLabel || 'GitHub'} ↗</ExternalLink>
         <RepositoryLink repository={project.repository} />
         {project.relatedWork.map(link => <ExternalLink href={link.url} key={link.url}>{link.label} ↗</ExternalLink>)}
       </div>
@@ -64,7 +64,14 @@ function Work() {
       {categories.map(category => <button key={category} aria-pressed={filter === category} onClick={() => setFilter(category)}>{category}</button>)}
     </div><span className="project-count" aria-live="polite">{shown.length} {shown.length === 1 ? 'project' : 'projects'}</span></div>
     <div className="project-list">{shown.map(project => <article className="project-row" id={project.id} key={project.id}>
-      <div className="project-visual"><Media photo={project.cardImage?.src || project.photo} video={project.cardImage || project.photo ? '' : project.video} kind={project.illustration} label={project.cardImage?.alt || project.mediaLabel} path={`public/media/${project.file}-poster.webp`} />
+      <div className="project-visual">
+        <Media
+          photo={project.cardImage?.src || project.photo}
+          video={project.cardVideo || (project.cardImage || project.photo ? '' : project.video)}
+          kind={project.illustration}
+          label={project.cardImage?.alt || project.mediaLabel}
+          path={project.cardVideo || `public/media/${project.file}-poster.webp`}
+        />
         {project.caption && !project.cardImage && <p className="lab-caption">{project.caption}</p>}
       </div>
       <div className="project-copy">
@@ -74,7 +81,7 @@ function Work() {
         <div className="project-links"><button onClick={() => setSelected(project)} aria-label={`Project notes: ${project.title}`}>Project notes <span>↗</span></button>
           <ExternalLink href={project.demoUrl || project.video}>{project.videoLabel || 'Watch demo'} ↗</ExternalLink>
           <ExternalLink href={project.trackingDemoVideo}>watch realtime tracking ↗</ExternalLink>
-          <ExternalLink href={project.code}>Code ↗</ExternalLink>
+          <ExternalLink href={project.code}>{project.codeLabel || 'GitHub'} ↗</ExternalLink>
           <RepositoryLink repository={project.repository} />
         </div>
       </div>
@@ -116,12 +123,23 @@ function ThesisDefense() {
     <h2 id="defense-title">Thesis defense</h2>
     <div className="defense-intro">
       <p>A visual marker gives a robot a reference point in the scene. My thesis asked whether a three-dimensional marker could help a robot judge both where the marker is and which way it faces when viewed from an awkward angle. Together, that position and orientation are called a six-degree-of-freedom (6-DoF) pose.</p>
-      <p>I built a pipeline to render markers at known poses, varying the camera angle, lighting, and how much of each marker was visible. I compared pose estimates from AprilTag and MegaPose with those known poses, measuring how far each estimate was off in position and in rotation. I also evaluated the approach on physical hardware, including a TurtleBot3 and a Parrot quadcopter.</p>
+      <p>I built a pipeline to render markers at known poses, varying the camera angle, lighting, and how much of each marker was visible. I compared pose estimates from AprilTag and MegaPose with those known poses, measuring how far each estimate was off in position and in rotation. I also evaluated the approach on physical hardware, including a TurtleBot3 and a Crazyflie quadcopter.</p>
       <p><ExternalLink href={thesis.url}>{thesis.linkLabel} ↗</ExternalLink></p>
     </div>
-    <div className="defense-photos">
-      <figure><img loading="lazy" src="./media/thesis-defense-presentation.webp" alt="Abhinav presenting at the front of the room beside his defense slides" /><figcaption>Presenting my research at the University at Buffalo.</figcaption></figure>
-      <figure><img loading="lazy" src="./media/adams-lab-team.webp" alt="Abhinav and his lab mates standing in front of the ADAMS Lab sign" /><figcaption>With my ADAMS Lab mates on defense day.</figcaption></figure>
+    <div className="thesis-experiments">
+      <h3>Thesis experiments</h3>
+      <div className="defense-photos">
+        {thesis.experimentPhotos.map(({ src, width, height, alt, caption }) => <figure key={src}>
+          <img loading="lazy" src={src} width={width} height={height} alt={alt} />
+          <figcaption>{caption}</figcaption>
+        </figure>)}
+      </div>
+      <div className="demo-grid">
+        {thesis.experimentVideos.map(({ src, title }) => <figure key={src}>
+          <video controls playsInline preload="metadata" src={src} aria-label={title} />
+          <figcaption>{title}</figcaption>
+        </figure>)}
+      </div>
     </div>
   </section>;
 }
@@ -179,18 +197,24 @@ function Footer() {
 export default function App() {
   return <div className="portfolio"><a className="skip-link" href="#work">Skip to projects</a><Hero />
     {siteConfig.showEditingHints && <div className="editing-strip">Editing hints are on. Change showEditingHints to false in src/site.config.js before sharing.</div>}
-    <main><Work /><VideoDemos /><Research /><ThesisDefense /><Skills /><About /></main><Footer />
+    <main><Work /><VideoDemos /><Research /><ThesisDefense /><Skills /><About /></main>
     <section className="lab-banner" id="adams-lab" aria-labelledby="lab-banner-title">
       <div className="section">
         <h2 id="lab-banner-title">With my lab mates at ADAMS Lab</h2>
-        <img
-          loading="lazy"
-          src="./media/adams-lab-team.webp"
-          width="1440"
-          height="720"
-          alt="Abhinav and his lab mates standing together in front of the ADAMS Lab sign"
-        />
+        <div className="defense-photos">
+          <figure>
+            <img loading="lazy" src="./media/thesis-defense-presentation.webp" width={1440} height={1080}
+              alt="Abhinav presenting at the front of the room beside his defense slides" />
+            <figcaption>Presenting my research at the University at Buffalo.</figcaption>
+          </figure>
+          <figure>
+            <img loading="lazy" src="./media/adams-lab-team.webp" width={1440} height={720}
+              alt="Abhinav and his lab mates standing in front of the ADAMS Lab sign" />
+            <figcaption>With my ADAMS Lab mates on defense day.</figcaption>
+          </figure>
+        </div>
       </div>
     </section>
+    <Footer />
   </div>;
 }

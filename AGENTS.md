@@ -1,5 +1,6 @@
 # Portfolio branch workflow
 
-- `new-portfolio` holds the editable website source. Make website changes here and build from this branch.
-- `new-built-portfolio` holds the production build generated from `new-portfolio`.
-- `master` is the GitHub Pages deployment branch. Publish the output from `new-built-portfolio` to `master`.
+- Make website changes on `new-portfolio`, which holds the editable React source.
+- Serve the proposed changes locally and share the preview URL for review. Wait for the user's explicit approval of the preview before deploying anything.
+- Run `npm run build` in a `new-built-portfolio` worktree using the committed source from `new-portfolio`. Commit the generated files on `new-built-portfolio`.
+- Publish the approved output from `new-built-portfolio` to `master`, the GitHub Pages deployment branch.

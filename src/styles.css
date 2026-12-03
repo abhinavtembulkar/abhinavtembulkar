@@ -132,6 +132,7 @@ img,video,svg {
 }
 .social-links {
   display:flex;
+  flex-wrap:wrap;
   gap:24px;
   font-size:12px;
   font-weight:500
@@ -1452,6 +1453,7 @@ code {
 .defense-section h2 { margin: 12px 0; }
 .defense-intro { max-width: 68ch; line-height: 1.7; }
 .defense-intro p + p { margin-top: 1em; }
+.thesis-experiments { margin-block: 36px; }
 .defense-photos {
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
@@ -1463,7 +1465,7 @@ code {
 .defense-photos figcaption { margin-top: 10px; color: var(--muted); font-size: 14px; }
 .lab-banner { background: #10212e; color: #f7f7ef; }
 .lab-banner h2 { margin: 0 0 24px; }
-.lab-banner img { display: block; width: 100%; height: auto; }
+.lab-banner figcaption { color: inherit; }
 @media (max-width: 650px) {
   .defense-photos { grid-template-columns: 1fr; }
 }
@@ -1483,7 +1485,7 @@ code {
 }
 .demo-grid figcaption { margin-top: 10px; font-weight: 600; }
 
-.lab-footage .media, .project-visual .media:has(img), .dialog-content .media:has(video) {
+.lab-footage .media, .project-visual .media:has(img, video), .dialog-content .media:has(video) {
   aspect-ratio: 16 / 9;
 }
 
