@@ -1,4 +1,4 @@
-import React, { useId, useState, useEffect } from 'react';
+import React, { useId, useState, useEffect, useRef } from 'react';
 import { siteConfig } from '../site.config';
 export function Robot({x=0,y=0,rotate=0}){return <g transform={`translate(${x} ${y}) rotate(${rotate})`}><ellipse cy="24" rx="48" ry="16" fill="#000" opacity=".2"/><rect x="-44" y="-22" width="13" height="48" rx="5" fill="#101a24"/><rect x="31" y="-22" width="13" height="48" rx="5" fill="#101a24"/><rect x="-32" y="-32" width="64" height="64" rx="14" fill="#2a4353" stroke="#b1d5cf" strokeWidth="2"/><path d="M-25-16H25M-25 18H25" stroke="#b1d5cf" opacity=".4"/><circle r="15" fill="#172735" stroke="#b1d5cf"/><circle r="5" fill="#b1d5cf"/><path d="M-9-25L0-37L9-25" fill="#b1d5cf"/></g>}
 export function Illustration({kind='pose',showLabel=true}){const uid=useId().replace(/:/g,'');return <svg className="illustration" viewBox="0 0 640 400" role="img" aria-label={`Illustrative ${kind} placeholder, not recorded footage`}><defs><pattern id={uid} width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#b3cfdb" strokeWidth=".5" opacity=".22"/></pattern><radialGradient id={uid+'g'}><stop stopColor="#648d9b" stopOpacity=".3"/><stop offset="1" stopColor="#648d9b" stopOpacity="0"/></radialGradient></defs><rect width="640" height="400" fill="#142737"/><rect width="640" height="400" fill={`url(#${uid})`}/><ellipse cx="350" cy="210" rx="260" ry="180" fill={`url(#${uid}g)`}/>
@@ -8,11 +8,14 @@ export function Illustration({kind='pose',showLabel=true}){const uid=useId().rep
  {kind==='terrain'&&<>{Array.from({length:12},(_,i)=><path key={i} d={`M40 ${160+i*15} Q130 ${30+i*18} 230 ${160+i*12} T460 ${130+i*14} T650 ${140+i*15}`} fill="none" stroke="#7ea5a1" opacity={.25+i*.05}/>)}<Robot x={320} y={215} rotate={-30}/></>}
  {kind==='portrait'&&<><circle cx="320" cy="140" r="65" fill="#486474"/><path d="M180 400V320C180 190 460 190 460 320V400" fill="#486474"/><circle cx="320" cy="203" r="155" stroke="#b3c5cd" strokeDasharray="3 9" fill="none"/><text x="320" y="355" fill="#edf1f2" textAnchor="middle" fontSize="18" letterSpacing="4">YOUR PHOTO</text></>}
  {showLabel&&<text x="24" y="375" fill="#b4c7d0" fontSize="11" fontFamily="monospace" letterSpacing="2">ILLUSTRATIVE PLACEHOLDER</text>}</svg>}
-export default function Media({ photo = '', video = '', kind = 'pose', label, path, hero = false,
-  videoRef, onPlay, onPause, onPhotoError, onVideoError }) {
+export default function Media({ photo = '', video = '', kind = 'pose', label, photoAlt = label, path, hero = false,
+  autoplayInView = false, videoRef, onPlay, onPause, onPhotoError, onVideoError }) {
   const [failedVideo, setFailedVideo] = useState('');
   const [failedPhoto, setFailedPhoto] = useState('');
   const [reducedMotion, setReducedMotion] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const inlineVideoRef = useRef(null);
+  const usableVideo = video && failedVideo !== video;
+  const usablePhoto = photo && failedPhoto !== photo;
   useEffect(() => {
     const query = window.matchMedia('(prefers-reduced-motion: reduce)');
     const changed = () => {
@@ -22,13 +25,31 @@ export default function Media({ photo = '', video = '', kind = 'pose', label, pa
     query.addEventListener('change', changed);
     return () => query.removeEventListener('change', changed);
   }, [hero, videoRef]);
-  const usableVideo = video && failedVideo !== video;
-  const usablePhoto = photo && failedPhoto !== photo;
+  useEffect(() => {
+    const player = inlineVideoRef.current;
+    if (!autoplayInView || !player || reducedMotion) return;
+
+    const threshold = 0.25;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting && entry.intersectionRatio >= threshold) {
+        player.play().catch(() => {});
+      } else {
+        player.pause();
+      }
+    }, { threshold });
+    observer.observe(player);
+
+    return () => {
+      observer.disconnect();
+      player.pause();
+    };
+  }, [autoplayInView, reducedMotion, usableVideo]);
+
   return <figure className={`media ${hero ? 'hero-media' : ''}`}>
-    {usableVideo ? <video key={video} ref={videoRef} controls={!hero} autoPlay={hero && !reducedMotion} muted={hero} loop={hero} playsInline
+    {usableVideo ? <video key={video} ref={autoplayInView ? inlineVideoRef : videoRef} controls={!hero} autoPlay={hero && !reducedMotion} muted={hero || autoplayInView} loop={hero} playsInline
       preload="metadata" poster={usablePhoto ? photo : undefined} aria-label={label} src={video}
       onPlay={onPlay} onPause={onPause} onError={() => { setFailedVideo(video); onVideoError?.(); }} />
-      : usablePhoto ? <img key={photo} src={photo} alt={label} loading={hero ? 'eager' : 'lazy'} onError={() => { setFailedPhoto(photo); onPhotoError?.(); }} />
+      : usablePhoto ? <img key={photo} src={photo} alt={photoAlt} loading={hero ? 'eager' : 'lazy'} onError={() => { setFailedPhoto(photo); onPhotoError?.(); }} />
       : <Illustration kind={kind} />}
     {!usablePhoto && !usableVideo && !hero && <figcaption><span>↗</span><div>{label}<small>{siteConfig.showEditingHints ? 'Replace with your photo or demo' : 'Illustrative preview'}</small></div></figcaption>}
     {siteConfig.showEditingHints && path && <span className="media-path">{path}</span>}

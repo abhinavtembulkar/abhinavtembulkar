@@ -28,6 +28,12 @@ export const profile = {
   portraitAlt: 'Abhinav Tembulkar',
 };
 
+const fourRobotDemo = {
+  clipTitle: 'Four-robot navigation with language instructions',
+  video: './media/four-robot-run.mp4',
+  photo: './media/four-robot-run.webp',
+};
+
 // Array order is the order on the page. Add only results you have verified.
 export const projects = [
   {
@@ -45,9 +51,13 @@ export const projects = [
     results: [], // Example structure: ['Measured result, conditions, and evidence.']
     tags: ['MegaPose', 'ROS 2', 'OpenCV', 'Camera calibration'],
     illustration: 'pose',
-    mediaLabel: 'Live camera footage with MegaPose tracking the poses of multiple robots',
+    mediaLabel: 'MegaPose real-time 6-DoF pose tracking demo',
     file: 'megapose',
-    cardVideo: './media/megapose-live-tracking.mp4',
+    cardImage: {
+      src: './media/megapose-live-tracking.webp',
+      alt: 'Overhead view of four robots with colored tracking overlays in the lab arena',
+    },
+    cardVideo: './media/megapose-realtime-tracking.mp4',
     trackingDemoVideo: './media/megapose-realtime-tracking.mp4',
     code: 'https://github.com/CoderAdonis313/megapose6d/tree/dev',
     codeLabel: 'MegaPose fork on GitHub',
@@ -135,6 +145,8 @@ export const projects = [
       src: './media/multi-robot-navigation.webp',
       alt: 'Four color-marked robots gathered around a white rectangular obstacle in the lab arena.',
     },
+    cardVideo: fourRobotDemo.video,
+    cardVideoLabel: fourRobotDemo.clipTitle,
     photo: './media/six-arena-views.webp',
     video: './media/six-arena-views.mp4',
     demoUrl: '',
@@ -235,11 +247,7 @@ export const assemblyClip = {
 };
 
 export const videoDemos = [
-  {
-    clipTitle: 'Four-robot navigation with language instructions',
-    video: './media/four-robot-run.mp4',
-    photo: './media/four-robot-run.webp',
-  },
+  fourRobotDemo,
   ...projects,
   ...research,
   assemblyClip,

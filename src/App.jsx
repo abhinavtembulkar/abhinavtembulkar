@@ -67,10 +67,12 @@ function Work() {
       <div className="project-visual">
         <Media
           photo={project.cardImage?.src || project.photo}
-          video={project.cardVideo || (project.cardImage || project.photo ? '' : project.video)}
+          video={project.cardVideo || project.video}
           kind={project.illustration}
-          label={project.cardImage?.alt || project.mediaLabel}
-          path={project.cardVideo || `public/media/${project.file}-poster.webp`}
+          label={project.cardVideoLabel || project.mediaLabel}
+          photoAlt={project.cardImage?.alt}
+          path={project.cardVideo || project.video || `public/media/${project.file}-poster.webp`}
+          autoplayInView
         />
         {project.caption && !project.cardImage && <p className="lab-caption">{project.caption}</p>}
       </div>
