@@ -1497,6 +1497,10 @@ code {
   aspect-ratio: 2 / 1;
 }
 
+#stereo-vo .project-visual .media {
+  aspect-ratio: 10 / 3;
+}
+
 .portfolio .lab-caption {
   margin: 9px 0 0;
   color: #485b64;
